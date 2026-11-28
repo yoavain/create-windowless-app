@@ -1,13 +1,16 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["config:recommended"],
+    "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
     "labels": ["renovate", "dependencies"],
+    "timezone": "Asia/Jerusalem",
+    "prConcurrentLimit": 5,
+    "minimumReleaseAge": "14 days",
+    "internalChecksFilter": "strict",
+    "lockFileMaintenance": {
+        "enabled": true,
+        "schedule": ["* 0-3 1 * *"]
+    },
     "packageRules": [
-        {
-            "matchManagers": ["npm"],
-            "matchDepTypes": ["dependencies", "devDependencies"],
-            "rangeStrategy": "bump"
-        },
         {
             "matchManagers": ["npm"],
             "matchDepTypes": ["dependencies"],
@@ -23,10 +26,16 @@
             "groupName": "minor dev dependencies",
             "groupSlug": "update-minor-dev-dependencies",
             "labels": ["dev-dependencies"]
+        },
+        {
+            "matchUpdateTypes": ["lockFileMaintenance", "replacement", "pin"],
+            "minimumReleaseAge": null
+        },
+        {
+            "matchManagers": ["npm"],
+            "matchPackageNames": ["@types/node", "/^@tsconfig\\/node/"],
+            "matchUpdateTypes": ["major", "replacement"],
+            "enabled": false
         }
-    ],
-    "prConcurrentLimit": 5,
-    "minimumReleaseAge": "14 days",
-    "internalChecksFilter": "strict",
-    "ignoreNpmrcFile": true
+    ]
 }
