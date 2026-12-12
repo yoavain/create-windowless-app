@@ -78,7 +78,7 @@
         "globals": "17.14.0",
         "husky": "9.1.7",
         "jest": "30.5.2",
-        "lint-staged": "17.6.2",
+        "lint-staged": "17.6.3",
         "mocked-env": "1.3.5",
         "node-notifier": "12.1.0",
         "nyc": "18.0.0",
