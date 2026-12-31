@@ -6,9 +6,12 @@
     "prConcurrentLimit": 5,
     "minimumReleaseAge": "14 days",
     "internalChecksFilter": "strict",
+    "vulnerabilityAlerts": {
+        "minimumReleaseAge": "14 days"
+    },
     "lockFileMaintenance": {
         "enabled": true,
-        "schedule": ["* 0-3 1 * *"]
+        "schedule": ["* 0-3 * * 1"]
     },
     "packageRules": [
         {
