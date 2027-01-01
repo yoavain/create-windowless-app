@@ -41,11 +41,10 @@
             "enabled": false
         },
         {
-            "description": "Hold: typescript-estree >=8.73 has an optional @typescript/native peer that TS 7.0.2 does not satisfy, and npm ci fails on Node 22. Remove when TS 7.1 ships or Node 22 leaves CI.",
+            "description": "Hold: ts-loader 10 needs typescript >=7.1.2, and the typescript entry is the TS 6 alias. Remove when the alias goes.",
             "matchManagers": ["npm"],
-            "matchPackageNames": ["@typescript-eslint/**", "typescript-eslint"],
-            "matchCurrentVersion": "<8.73.0",
-            "allowedVersions": "<8.73.0"
+            "matchPackageNames": ["ts-loader"],
+            "allowedVersions": "<10"
         }
     ]
 }
